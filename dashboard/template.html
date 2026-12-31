@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Covalent chemoproteomics | Research results</title>
+<style>
+:root{color-scheme:light;--ink:#172932;--muted:#536873;--teal:#126b65;--border:#dce5e4;--paper:#f4f8f7;--blue:#567ba9}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,-apple-system,sans-serif}
+header{background:#143b3a;color:#fff;padding:35px max(24px,calc((100% - 1130px)/2));border-bottom:5px solid #7fbea3}
+header h1{font-size:clamp(25px,4vw,39px);line-height:1.1;margin:8px 0 14px;font-weight:650;letter-spacing:-.035em}header p{margin:0;max-width:800px;color:#d2e9e3}
+main{max-width:1180px;margin:auto;padding:24px}h2{font-size:21px;margin:0 0 8px;letter-spacing:-.02em}h3{margin:0;font-size:17px}p{margin:0 0 14px}small,.caption{color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.metric,.panel{background:white;border:1px solid var(--border);border-radius:12px;padding:19px}.metric strong{display:block;font-size:30px;line-height:1.25;color:var(--teal);font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}.full{grid-column:1/-1}label{font-weight:650}select{font:inherit;border:1px solid #bacbc9;padding:7px 10px;border-radius:7px;background:white;color:var(--ink)}
+.barrow{display:grid;grid-template-columns:100px 1fr 58px;align-items:center;gap:9px;margin:14px 0}.bartrack{height:23px;background:#edf1f0;border-radius:4px;overflow:hidden}.bar{height:100%;background:var(--teal);border-radius:4px}.num{font-variant-numeric:tabular-nums;text-align:right}
+canvas{width:100%;display:block;height:280px}#profile{height:310px}
+.scroll{overflow:auto;max-height:340px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px}th,td{border-bottom:1px solid #e1e8e7;padding:7px 12px;text-align:right;font-variant-numeric:tabular-nums}th{position:sticky;top:0;background:#eef5f3;color:#365354}td:first-child,th:first-child{text-align:left}
+.note{background:#e8f1ee;border-left:4px solid #72a99d;padding:15px 17px;margin-bottom:17px;border-radius:5px}.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#425863}.swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+footer{max-width:1180px;margin:auto;padding:0 24px 30px;color:var(--muted);font-size:13px}
+@media(max-width:740px){main{padding:14px}.grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.panel{padding:14px}header{padding:26px 18px}.metric strong{font-size:25px}.barrow{grid-template-columns:88px 1fr 55px}}
+</style>
+</head>
+<body>
+<header><small style="color:#b7e0d1">SYNTHETIC COMPUTATIONAL STUDY</small><h1>Covalent chemoproteomics<br>Quantitative discovery analytics</h1><p>Paired response processing, selective hit calling, family-held-out prediction and budget-matched acquisition replay.</p></header>
+<main>
+<div class="note"><strong>Scope:</strong> All compound, site, protein and descriptor identifiers are artificial. Measurements and test outcomes are simulated. This report neither predicts real molecular interactions nor recommends an experimental compound.</div>
+<section class="metrics" id="metrics" aria-label="Study summary"></section>
+<div class="grid">
+<section class="panel"><h2>Reference correction</h2><p class="caption">Root mean square error against the hidden synthetic oracle. Lower is better.</p><div id="qc"></div><p class="caption" id="qc-note"></p></section>
+<section class="panel"><h2>Hit detection</h2><p class="caption">Threshold-aware paired tests, adjusted across eligible compound–site pairs.</p><div id="hits"></div><p class="caption">Precision and recall are simulation-only estimates conditional on the eligible rows and hidden oracle.</p></section>
+<section class="panel"><h2>Prediction on held-out families</h2><p class="caption">Only pre-assay artificial features enter the regression models.</p><div class="controls"><label for="regime">Evaluation</label><select id="regime"><option value="test">Test families</option><option value="validation">Validation families</option></select><label for="metric">Error</label><select id="metric"><option value="observed_rmse">Measured proxy RMSE</option><option value="oracle_rmse">Latent oracle RMSE</option><option value="mae">Measured MAE</option></select></div><div id="modelbars"></div><p class="caption">Three families per evaluation partition; bootstrap uncertainty is exploratory.</p></section>
+<section class="panel"><h2>Simulated acquisition</h2><p class="caption">Mean over three paired replay seeds, with identical label budgets.</p><canvas id="acq" aria-label="Random and uncertainty replay RMSE by acquired compound count"></canvas><div class="legend"><span><i class="swatch" style="background:#126b65"></i>Random</span><span><i class="swatch" style="background:#567ba9"></i>Disagreement</span></div><p class="caption">Tree spread is a heuristic, not calibrated uncertainty. The held-out families never enter the acquisition pool.</p></section>
+<section class="panel full"><h2>Inspect a predefined response profile</h2><div class="controls"><label for="compound">Artificial compound</label><select id="compound"></select></div><p class="caption">The first 12 compound identities are included, rather than selected high performers. Confidence intervals are pointwise and conditional on the estimated reference correction.</p><canvas id="profile" aria-label="Mean response, pointwise intervals and synthetic latent response by site"></canvas>
+<div class="legend"><span><i class="swatch" style="background:#126b65"></i>Measured mean and interval</span><span><i class="swatch" style="background:#567ba9"></i>Latent oracle</span></div>
+<div class="scroll"><table><thead><tr><th>Site</th><th>Complete pairs</th><th>Mean response</th><th>q-value</th><th>Hit</th><th>Latent</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</div>
+</main><footer>Offline report generated from the checked-in result tables. No external services, model calls, or confidential data. Reproduce the complete experiment and database from the documented commands.</footer>
+<script id="study" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const D=JSON.parse(document.querySelector("#study").textContent), el=id=>document.getElementById(id);
+const f=(x,n=3)=>x===null||!Number.isFinite(x)?"—":x.toFixed(n),pct=x=>(100*x).toFixed(1)+"%";
+function bars(id,values,max=null){const host=el(id);host.replaceChildren(); const mx=max||Math.max(...values.map(v=>v[1]))*1.08;
+for(const [label,value,format] of values){let row=document.createElement("div");row.className="barrow";let name=document.createElement("span");name.textContent=label;let track=document.createElement("div");track.className="bartrack";let bar=document.createElement("div");bar.className="bar";bar.style.width=Math.max(0,Math.min(100,100*value/mx))+"%";track.append(bar);let num=document.createElement("span");num.className="num";num.textContent=format||f(value);row.append(name,track,num);host.append(row)}}
+for(const [v,label] of [[D.audit.paired_rows.toLocaleString(),"Paired observations"],[D.audit.compounds,"Artificial compounds"],[D.audit.sites,"Anonymous sites"],[D.hits.called_hits,"Eligible hits called"]]){const card=document.createElement("div");card.className="metric";const s=document.createElement("strong");s.textContent=v;const c=document.createElement("small");c.textContent=label;card.append(s,c);el("metrics").append(card)}
+bars("qc",[["Raw",D.hits.raw_rmse],["Corrected",D.hits.corrected_rmse]]);
+el("qc-note").textContent="Missing pairs: "+pct(D.audit.missing_fraction)+". Correction uses only independent batch/site reference measurements.";
+bars("hits",[["Precision",D.hits.precision,pct(D.hits.precision)],["Recall",D.hits.recall,pct(D.hits.recall)],["False discovery",D.hits.empirical_fdp,pct(D.hits.empirical_fdp)]],1);
+function modelbars(){const key=el("metric").value;bars("modelbars",D.models.filter(r=>r.split===el("regime").value).map(r=>[r.model.replaceAll("_"," "),r[key]]))}
+el("regime").onchange=modelbars;el("metric").onchange=modelbars;modelbars();
+function draw(canvas,series,xticks,range,chartTitle=""){const scale=Math.min(devicePixelRatio||1,2),w=canvas.clientWidth,h=canvas.clientHeight;canvas.width=w*scale;canvas.height=h*scale;const ctx=canvas.getContext("2d");ctx.scale(scale,scale);ctx.font="11px system-ui";const left=51,right=17,top=17,bottom=38,pw=w-left-right,ph=h-top-bottom, [lo,hi]=range;const x=i=>left+i*pw/Math.max(1,xticks.length-1),y=v=>top+(hi-v)*ph/(hi-lo);
+ctx.strokeStyle="#e0e8e6";ctx.fillStyle="#51676f";ctx.textAlign="right";ctx.textBaseline="middle";
+for(let t=0;t<=4;t++){const v=lo+(hi-lo)*t/4;ctx.beginPath();ctx.moveTo(left,y(v));ctx.lineTo(w-right,y(v));ctx.stroke();ctx.fillText(v.toFixed(2),left-7,y(v))}
+ctx.textAlign="center";ctx.textBaseline="top";let step=Math.ceil(xticks.length/8);xticks.forEach((t,i)=>{if(i%step===0||i===xticks.length-1)ctx.fillText(t,x(i),h-bottom+8)});
+ctx.save();ctx.beginPath();ctx.rect(left,top,pw,ph);ctx.clip();
+for(let s of series){ctx.strokeStyle=s.color;ctx.fillStyle=s.color;ctx.lineWidth=1.8;if(s.low){for(let i=0;i<s.values.length;i++){if(s.low[i]===null||s.high[i]===null)continue;ctx.globalAlpha=.55;ctx.beginPath();ctx.moveTo(x(i),y(s.low[i]));ctx.lineTo(x(i),y(s.high[i]));ctx.stroke();ctx.globalAlpha=1}}
+ctx.beginPath();let begun=false;s.values.forEach((v,i)=>{if(v===null){begun=false;return}if(begun)ctx.lineTo(x(i),y(v));else ctx.moveTo(x(i),y(v));begun=true});ctx.stroke();s.values.forEach((v,i)=>{if(v===null)return;ctx.beginPath();ctx.arc(x(i),y(v),2.8,0,2*Math.PI);ctx.fill()})}ctx.restore()}
+function acq(){const labels=[...new Set(D.acquisition.map(r=>r.labelled_compounds))].sort((a,b)=>a-b),series=["random","uncertainty"].map((s,i)=>({color:i?"#567ba9":"#126b65",values:labels.map(n=>{const rr=D.acquisition.filter(r=>r.strategy===s&&r.labelled_compounds===n);return rr.reduce((a,r)=>a+r.test_observed_rmse,0)/rr.length})}));const v=series.flatMap(s=>s.values);draw(el("acq"),series,labels,[Math.max(0,Math.min(...v)-.02),Math.max(...v)+.02])}
+for(const c of [...new Set(D.examples.map(r=>r.compound_id))]){const o=document.createElement("option");o.value=c;o.textContent=c;el("compound").append(o)}
+function profile(){const a=D.examples.filter(r=>r.compound_id===el("compound").value);const v=a.flatMap(r=>[r.mean_effect,r.latent_effect,r.ci_low,r.ci_high]).filter(x=>x!==null);draw(el("profile"),[{color:"#126b65",values:a.map(r=>r.mean_effect),low:a.map(r=>r.ci_low),high:a.map(r=>r.ci_high)},{color:"#567ba9",values:a.map(r=>r.latent_effect)}],a.map(r=>r.site_id),[Math.min(0,...v)-.05,Math.max(1.5,...v)+.05]);el("rows").replaceChildren();for(const r of a){const tr=document.createElement("tr");for(const value of [r.site_id,r.n_pairs,f(r.mean_effect),r.q_value===null?"—":r.q_value.toPrecision(3),r.hit==="True"?"Yes":"No",f(r.latent_effect)]){const td=document.createElement("td");td.textContent=value;tr.append(td)}el("rows").append(tr)}}
+el("compound").onchange=profile;function refresh(){acq();profile()}window.addEventListener("resize",refresh);refresh();
+</script></body></html>

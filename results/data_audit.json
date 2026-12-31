@@ -1,0 +1,30 @@
+{
+  "seed": 2026,
+  "compounds": 120,
+  "families": 15,
+  "sites": 36,
+  "proteins": 18,
+  "paired_rows": 25920,
+  "complete_pairs": 24571,
+  "reference_pairs": 864,
+  "missing_fraction": 0.05204475308641975,
+  "split": {
+    "test": {
+      "compounds": 24,
+      "families": 3
+    },
+    "train": {
+      "compounds": 72,
+      "families": 9
+    },
+    "validation": {
+      "compounds": 24,
+      "families": 3
+    }
+  },
+  "measurement_sha256": "24c6bbab21b2e5a599e97b6f7c13f454ff89caec93497a6474d19f4f0cb6a41e",
+  "reference_sha256": "4fc010a8ad3f6bbd9cc6094892492c13953b55b3705eecac3dfca91468a146cc",
+  "threshold_log2": 0.4,
+  "fdr": 0.05,
+  "data_scope": "artificial proxy; no molecular structures or biological data"
+}

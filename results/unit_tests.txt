@@ -1,0 +1,18 @@
+test_bh (test_pipeline.PipelineTests.test_bh) ... ok
+test_database_integrity (test_pipeline.PipelineTests.test_database_integrity) ... ok
+test_family_holdout (test_pipeline.PipelineTests.test_family_holdout) ... ok
+test_features_ignore_outcomes (test_pipeline.PipelineTests.test_features_ignore_outcomes) ... ok
+test_measurement_key (test_pipeline.PipelineTests.test_measurement_key) ... ok
+test_minimum_pairs (test_pipeline.PipelineTests.test_minimum_pairs) ... ok
+test_missing_calibration_rejected (test_pipeline.PipelineTests.test_missing_calibration_rejected) ... ok
+test_missing_not_zero (test_pipeline.PipelineTests.test_missing_not_zero) ... ok
+test_recorded_acquisition_budget (test_pipeline.PipelineTests.test_recorded_acquisition_budget) ... ok
+test_reference_correction (test_pipeline.PipelineTests.test_reference_correction) ... ok
+test_reproducibility (test_pipeline.PipelineTests.test_reproducibility) ... ok
+test_threshold_and_fdr (test_pipeline.PipelineTests.test_threshold_and_fdr) ... ok
+test_zero_variance (test_pipeline.PipelineTests.test_zero_variance) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 2.989s
+
+OK

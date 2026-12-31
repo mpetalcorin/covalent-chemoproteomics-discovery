@@ -1,0 +1,14 @@
+{
+  "tests": 4304,
+  "ineligible": 16,
+  "called_hits": 878,
+  "oracle_positive": 1951,
+  "true_positive": 876,
+  "false_positive": 2,
+  "false_negative": 1075,
+  "precision": 0.9977220956719818,
+  "recall": 0.4490005125576627,
+  "empirical_fdp": 0.002277904328018223,
+  "raw_rmse": 0.14780947096254146,
+  "corrected_rmse": 0.10109292695996472
+}

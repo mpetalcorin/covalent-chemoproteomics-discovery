@@ -1,0 +1,18 @@
+{
+  "integrity": "ok",
+  "counts": {
+    "compound": 120,
+    "compound_feature": 4800,
+    "protein": 18,
+    "site": 36,
+    "site_feature": 288,
+    "batch": 3,
+    "reference": 864,
+    "correction": 108,
+    "measurement": 25920,
+    "engagement": 4320,
+    "profile": 120,
+    "prediction": 2589
+  },
+  "hit_view_count": 878
+}
